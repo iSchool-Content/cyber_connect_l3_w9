@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cyber Defender Adventure - Help iBot protect the iSchool network from cyber attacks!">
+  <title>Cyber Defender Adventure | iSchool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Particles -->
+  <div id="particles"></div>
+
+  <!-- ═══ SPLASH SCREEN ═══ -->
+  <div id="splash" class="screen active">
+    <div class="logos-banner">
+      <img src="logo-ministry.png" alt="Ministry of Communications and Information Technology" class="partner-logo">
+      <img src="logo-dec.png" alt="Digital Egypt Cubs" class="partner-logo">
+      <img src="logo-ischool.png" alt="iSchool" class="partner-logo">
+    </div>
+    <img src="ibot.png" alt="iBot" class="splash-logo" id="splash-ibot">
+    <h1 class="splash-title">Cyber Defender<br>Adventure</h1>
+    <p class="splash-sub">Help iBot protect the iSchool network!</p>
+    <button class="btn btn-primary" id="btn-start" onclick="goFullscreen()">▶ START MISSION</button>
+  </div>
+
+  <!-- ═══ MAP / LEVEL SELECT ═══ -->
+  <div id="map-screen" class="screen">
+    <div class="map-header">
+      <h1>🗺️ Mission Map</h1>
+      <div class="map-stats">
+        <span>⭐ <strong id="total-stars">0</strong></span>
+        <span>❤️ <strong id="total-hearts">3</strong></span>
+        <span>🏆 <strong id="levels-done">0</strong>/5</span>
+      </div>
+    </div>
+    <div class="level-grid" id="level-grid"></div>
+    <div class="daily-badge" onclick="startDailyChallenge()">🎯 Daily Challenge</div>
+  </div>
+
+  <!-- ═══ GAME SCREEN ═══ -->
+  <div id="game-screen" class="screen">
+    <div class="game-container">
+      <!-- HUD -->
+      <div class="hud">
+        <div class="hud-left">
+          <div class="hearts" id="hearts"></div>
+          <span class="level-title" id="hud-level-title"></span>
+        </div>
+        <div class="hud-right">
+          <div class="score-display">⭐ <span id="hud-score">0</span></div>
+          <button class="hud-btn" onclick="pauseGame()" title="Back to map">⏸</button>
+        </div>
+      </div>
+
+      <!-- Game Area -->
+      <div class="game-area">
+        <img class="game-bg" id="game-bg" src="" alt="Level background">
+        <div class="game-content" id="game-content"></div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar" id="toolbar"></div>
+    </div>
+  </div>
+
+  <!-- ═══ WIN SCREEN ═══ -->
+  <div id="win-screen" class="screen">
+    <div class="win-content">
+      <div class="win-badge">🛡️</div>
+      <h1>CYBER DEFENDER!</h1>
+      <p>You protected the iSchool server in all levels!</p>
+      <div class="final-score">⭐ <span id="final-score">0</span></div>
+      <button class="btn btn-primary" onclick="resetGame()">🔄 Play Again</button>
+      <div class="logos-banner" style="margin-top:24px;">
+        <img src="logo-ministry.png" alt="Ministry" class="partner-logo">
+        <img src="logo-dec.png" alt="DEC" class="partner-logo">
+        <img src="logo-ischool.png" alt="iSchool" class="partner-logo">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULT MODAL ═══ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <h2 id="modal-title">Level Complete!</h2>
+      <div class="result-stars" id="modal-stars"></div>
+      <p id="modal-msg"></p>
+      <button class="btn btn-primary" id="modal-btn" onclick="closeModal()">Continue</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
